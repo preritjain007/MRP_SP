@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRP Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f6f9;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 320px;
+        }
+        h2 {
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>MRP Calculator</h2>
+    
+    <label>Selling Price</label>
+    <input type="number" id="sp" placeholder="Enter Selling Price">
+
+    <label>Discount (%)</label>
+    <input type="number" id="discount" placeholder="Enter Discount %">
+
+    <button onclick="calculateMRP()">Calculate MRP</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculateMRP() {
+    let sp = parseFloat(document.getElementById("sp").value);
+    let discount = parseFloat(document.getElementById("discount").value);
+
+    if (isNaN(sp) || isNaN(discount) || discount >= 100) {
+        document.getElementById("result").innerText = "Please enter valid values.";
+        return;
+    }
+
+    let mrp = sp / (1 - (discount / 100));
+    document.getElementById("result").innerText = "MRP = " + mrp.toFixed(2);
+}
+</script>
+
+</body>
+</html>
